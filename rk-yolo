@@ -8,7 +8,7 @@ export LD_LIBRARY_PATH="$NVR_HOME/.local/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH
 
 command="${1:-help}"
 [[ "$(uname -m)" == aarch64 || "$command" == cross-build || "$command" == help ]] || {
-    echo "Use ./nvr cross-build on x86; run the app on RK3576 or RK3588." >&2
+    echo "Use ./rk-yolo cross-build on x86; run the app on RK3576 or RK3588." >&2
     exit 1
 }
 if [[ $# -gt 0 ]]; then
@@ -31,7 +31,7 @@ case "$command" in
     run)
         binary="$NVR_HOME/.local/build/bin/rk-nvr-server"
         [[ -x "$binary" ]] || {
-            echo "Run ./nvr build first." >&2
+            echo "Run ./rk-yolo build first." >&2
             exit 1
         }
         exec "$binary" --data "$NVR_HOME/.local/state" --web "$NVR_HOME/.local/build/web" "$@"
@@ -45,11 +45,11 @@ case "$command" in
         ;;
 
     help)
-        echo "Usage: ./nvr {setup|build [--cli-only]|cross-build|run [--port 8080]|cli CONFIG|inspect MODEL}"
+        echo "Usage: ./rk-yolo {setup|build [--cli-only]|cross-build|run [--port 8080]|cli CONFIG|inspect MODEL}"
         ;;
 
     *)
-        echo "Unknown command: $command (use ./nvr help)" >&2
+        echo "Unknown command: $command (use ./rk-yolo help)" >&2
         exit 1
         ;;
 esac

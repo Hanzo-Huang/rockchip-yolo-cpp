@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory(prefix="package-", dir=dist) as temporary:
     libraries = stage / ".local/lib"
     binary.mkdir(parents=True)
     libraries.mkdir(parents=True)
-    shutil.copy2(root / "nvr", stage / "nvr")
+    shutil.copy2(root / "rk-yolo", stage / "rk-yolo")
     shutil.copy2(root / "README.md", stage / "README.md")
     shutil.copytree(root / "config", stage / "config")
     shutil.copytree(root / "assets", stage / "assets")

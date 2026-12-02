@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-root="${NVR_HOME:?Use ./nvr cross-build}"
+root="${NVR_HOME:?Use ./rk-yolo cross-build}"
 if [[ "${1:-}" != --inside ]]; then
     [[ "$(uname -s)" == Linux && "$(uname -m)" == x86_64 ]] || {
         echo "Cross-build requires an x86_64 Linux host with Docker." >&2

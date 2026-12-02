@@ -32,7 +32,7 @@ jobs:
           ref: ${{ env.TAG }}
 
       - name: Build ARM64 package
-        run: ./nvr cross-build
+        run: ./rk-yolo cross-build
 
       - name: Publish release
         working-directory: .local/dist

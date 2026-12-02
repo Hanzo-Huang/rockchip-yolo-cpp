@@ -9,8 +9,8 @@ FFmpeg for input, MPP for decoding, RGA for preprocessing, and RKNN for inferenc
 - `src/worker/`: per-channel processing, playback control, and preview transport.
 - `src/server/`: HTTP/WebSocket API, asset management, and persistent state.
 - `web/`: React dashboard. `tools/`: setup, build, and packaging scripts.
-- Build on a compatible board with `./nvr build`; use `./nvr build --cli-only`
-  to skip the server and frontend. Use `./nvr cross-build` for the Docker build.
+- Build on a compatible board with `./rk-yolo build`; use `./rk-yolo build --cli-only`
+  to skip the server and frontend. Use `./rk-yolo cross-build` for the Docker build.
 - Follow `.clang-format`: four spaces and Allman braces for C++.
 
 ## Code style and documentation

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-root="${NVR_HOME:?Use ./nvr build}"
+root="${NVR_HOME:?Use ./rk-yolo build}"
 web=ON
 [[ "${1:-}" != --cli-only ]] || web=OFF
 deps="$root/.local/deps"

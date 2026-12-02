@@ -27,13 +27,13 @@ Download the runtime archive and `SHA256SUMS` from
 
 ```bash
 sha256sum --check SHA256SUMS
-tar -xzf rockchip-yolo-cpp-v0.3.0-ubuntu26.04-arm64.tar.gz
+tar -xzf rockchip-yolo-cpp-v*-ubuntu26.04-arm64.tar.gz
 cd rockchip-yolo-cpp
-./nvr run
+./rk-yolo run
 ```
 
 Open **http://BOARD_IP:8080** in your browser. To change the port, use
-`./nvr run --port 8088`. Press **Ctrl-C** to stop.
+`./rk-yolo run --port 8088`. Press **Ctrl-C** to stop.
 
 If `ffprobe` is missing, install it with `sudo apt install ffmpeg`.
 Keep the extracted directory together; the executables need its libraries and web assets.
@@ -94,7 +94,7 @@ input and matching `metadata.yaml`. The app accepts decoded and end-to-end
 outputs, as well as supported Rockchip split and spatial heads. YOLO-World's
 detector also needs a text input from a separate CLIP encoder. Those models
 were tested with Rockchip's demo and require that demo to run.
-Inspect a model with `./nvr inspect /path/to/model.rknn`.
+Inspect a model with `./rk-yolo inspect /path/to/model.rknn`.
 
 ### Convert a model
 
@@ -134,8 +134,8 @@ On the board:
 ```bash
 git clone https://github.com/Hanzo-Huang/rockchip-yolo-cpp.git
 cd rockchip-yolo-cpp
-./nvr build
-./nvr run
+./rk-yolo build
+./rk-yolo run
 ```
 
 The build command prepares dependencies, builds C++ with CMake, and builds the
@@ -144,9 +144,9 @@ install packages. It does not install kernel drivers.
 
 | Command | Purpose |
 | --- | --- |
-| `./nvr build --cli-only` | Build the CLI, worker, and model inspector without the web server/frontend |
-| `./nvr cross-build` | Build and package Ubuntu 26.04 ARM64 on an x86_64 Linux host with Docker |
-| `./nvr cli config/example.json` | Run without the dashboard; edit the example's model and source paths first |
+| `./rk-yolo build --cli-only` | Build the CLI, worker, and model inspector without the web server/frontend |
+| `./rk-yolo cross-build` | Build and package Ubuntu 26.04 ARM64 on an x86_64 Linux host with Docker |
+| `./rk-yolo cli config/example.json` | Run without the dashboard; edit the example's model and source paths first |
 
 Cross-build output is `.local/dist/rockchip-yolo-cpp-ubuntu26-arm64.tar.gz`.
 Set `JOBS=8` to change build parallelism. Existing SDK installations can be

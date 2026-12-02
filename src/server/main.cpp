@@ -54,7 +54,7 @@ int main(int argc, char **argv)
             }
         }
         check(port >= 1 && port <= 65535, "Port must be 1–65535");
-        check(fs::exists(web / "index.html"), "Run ./nvr build first");
+        check(fs::exists(web / "index.html"), "Run ./rk-yolo build first");
         in_addr address{};
         check(inet_pton(AF_INET, bind.c_str(), &address) == 1,
               "Bind address must be an IPv4 address");

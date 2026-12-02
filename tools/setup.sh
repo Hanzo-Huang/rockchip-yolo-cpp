@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Automatic build dependencies; leave system SDK libraries and drivers untouched.
 set -euo pipefail
-root="${NVR_HOME:?Use ./nvr setup}"
+root="${NVR_HOME:?Use ./rk-yolo setup}"
 deps="$root/.local/deps"
 cache="$root/.local/cache"
 mkdir -p "$deps" "$cache"
